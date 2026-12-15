@@ -1,0 +1,160 @@
+table 'SalesLT Customer'
+	lineageTag: f3fa5df8-cdd2-4e44-b6b7-b10456363028
+
+	column CustomerID
+		dataType: int64
+		isNullable: false
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 71fcba4c-562f-4617-b88f-342dbdeba9c0
+		summarizeBy: none
+		sourceColumn: CustomerID
+
+		annotation SummarizationSetBy = Automatic
+
+	column NameStyle
+		dataType: boolean
+		isNullable: false
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		sourceProviderType: bit
+		lineageTag: 60e8ff22-eec4-4868-9ee7-36a5ae03b37e
+		summarizeBy: none
+		sourceColumn: NameStyle
+
+		annotation SummarizationSetBy = Automatic
+
+	column Title
+		dataType: string
+		sourceProviderType: nvarchar(8)
+		lineageTag: f76e837d-c604-46e9-9fb6-0d39a6a242b3
+		summarizeBy: none
+		sourceColumn: Title
+
+		annotation SummarizationSetBy = Automatic
+
+	column FirstName
+		dataType: string
+		isNullable: false
+		sourceProviderType: nvarchar(50)
+		lineageTag: 7cfb9b70-5006-4664-b203-0fe8d1825587
+		summarizeBy: none
+		sourceColumn: FirstName
+
+		annotation SummarizationSetBy = Automatic
+
+	column MiddleName
+		dataType: string
+		sourceProviderType: nvarchar(50)
+		lineageTag: 8ff65895-13a6-4ea3-bcf7-b3f7349a74c2
+		summarizeBy: none
+		sourceColumn: MiddleName
+
+		annotation SummarizationSetBy = Automatic
+
+	column LastName
+		dataType: string
+		isNullable: false
+		sourceProviderType: nvarchar(50)
+		lineageTag: 1c8a06b9-3aec-4e82-95ee-4f5cd4a4d9c9
+		summarizeBy: none
+		sourceColumn: LastName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Suffix
+		dataType: string
+		sourceProviderType: nvarchar(10)
+		lineageTag: 8fe82ad6-f456-4b4a-a9fd-93af20f1f26e
+		summarizeBy: none
+		sourceColumn: Suffix
+
+		annotation SummarizationSetBy = Automatic
+
+	column CompanyName
+		dataType: string
+		sourceProviderType: nvarchar(128)
+		lineageTag: 2f8315d7-355f-45ac-ad3f-59be84c4fea5
+		summarizeBy: none
+		sourceColumn: CompanyName
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesPerson
+		dataType: string
+		sourceProviderType: nvarchar(256)
+		lineageTag: f4e43bad-81c0-4bd3-94f9-b237c2de5c3e
+		summarizeBy: none
+		sourceColumn: SalesPerson
+
+		annotation SummarizationSetBy = Automatic
+
+	column EmailAddress
+		dataType: string
+		sourceProviderType: nvarchar(50)
+		lineageTag: 6447bc04-a8e0-46a1-9f72-d4eccb6c924c
+		summarizeBy: none
+		sourceColumn: EmailAddress
+
+		annotation SummarizationSetBy = Automatic
+
+	column Phone
+		dataType: string
+		sourceProviderType: nvarchar(25)
+		lineageTag: 2be18c12-fd24-48dd-a118-8de7d48da2c6
+		summarizeBy: none
+		sourceColumn: Phone
+
+		annotation SummarizationSetBy = Automatic
+
+	column PasswordHash
+		dataType: string
+		isNullable: false
+		sourceProviderType: varchar(128)
+		lineageTag: b180a6d7-11e9-4ca2-8bd5-6384856948ee
+		summarizeBy: none
+		sourceColumn: PasswordHash
+
+		annotation SummarizationSetBy = Automatic
+
+	column PasswordSalt
+		dataType: string
+		isNullable: false
+		sourceProviderType: varchar(10)
+		lineageTag: 028cefef-303b-446a-a74e-c026671daa66
+		summarizeBy: none
+		sourceColumn: PasswordSalt
+
+		annotation SummarizationSetBy = Automatic
+
+	column rowguid
+		dataType: string
+		isNullable: false
+		sourceProviderType: uniqueidentifier
+		lineageTag: 388be740-f3dd-48fc-8f8b-b0dcf5fee8e4
+		summarizeBy: none
+		sourceColumn: rowguid
+
+		annotation SummarizationSetBy = Automatic
+
+	column ModifiedDate
+		dataType: dateTime
+		isNullable: false
+		formatString: General Date
+		sourceProviderType: datetime
+		lineageTag: edf548ed-b65d-4f74-94bb-4f48cca679f9
+		summarizeBy: none
+		sourceColumn: ModifiedDate
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'SalesLT Customer' = m
+		mode: directQuery
+		source =
+				let
+				  Source = Sql.Database("githubsqltest.database.windows.net", "githubsqltest"),
+				  #"Navigation 1" = Source{[Schema = "SalesLT", Item = "Customer"]}[Data]
+				in
+				  #"Navigation 1"
+
+	annotation PBI_ResultType = Table
+

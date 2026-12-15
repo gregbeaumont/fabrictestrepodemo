@@ -1,0 +1,12 @@
+relationship 2f717aab-ae90-4e65-a59d-d664468ad80f
+	fromColumn: 'SalesLT SalesOrderHeader'.CustomerID
+	toColumn: 'SalesLT Customer'.CustomerID
+
+	annotation PBI_IsFromSource = FS
+
+relationship 8c61e0e0-b14d-44dc-9ba2-5760ccafc0c9
+	fromColumn: 'SalesLT SalesOrderDetail'.SalesOrderID
+	toColumn: 'SalesLT SalesOrderHeader'.SalesOrderID
+
+	annotation PBI_IsFromSource = FS
+
